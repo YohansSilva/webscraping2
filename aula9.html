@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+    <head>
+        <meta charset="UTF-8">
+       <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <script src="webscrang.js"></script>
+        <title>Document</title>
+    </head>
+
+    <body>
+
+   <button id="btn">Raspar Campeões</button>
+<pre id="saida"></pre>
+  <h2>Resultado:</h2>
+  <div id="resultado"></div>
+    </body>
+</html>
+<script>
+function baixar() {
+    fetch("https://ddragon.leagueoflegends.com/cdn/14.20.1/data/pt_BR/champion.json")
+        .then(r => r.json())
+        .then(json => {
+            let campeoes = [];
+
+            for (let nome in json.data) {
+                let champ = json.data[nome];
+
+                campeoes.push({
+                    nome: champ.name,
+                    funcao: champ.tags.join(", "),
+                });
+            }
+
+            document.getElementById("saida").textContent =
+                JSON.stringify(campeoes, null, 2);
+        })
+        .catch(err => console.error(err));
+}
+
+window.onload = () => {
+    document.querySelector("#btn").onclick = baixar;
+};
+</script>
